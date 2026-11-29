@@ -1,6 +1,8 @@
 import pandas as pd
+from pathlib import Path
 
-df = pd.read_csv("data/data_with_cluster (2).csv")
+DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "data_with_cluster (2).csv"
+df = pd.read_csv(DATA_PATH)
 
 df["Provinsi"] = df["Provinsi"].str.lower().str.strip()
 df["Kab/Kota"] = df["Kab/Kota"].str.lower().str.strip()
